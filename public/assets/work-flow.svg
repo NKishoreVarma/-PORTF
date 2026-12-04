@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <linearGradient id="bg-flow" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="glow-flow" cx="72%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#455CE9" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#455CE9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-flow" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#FFFFFF" fill-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg-flow)"/>
+  <rect width="1000" height="1000" fill="url(#dots-flow)"/>
+  <rect width="1000" height="1000" fill="url(#glow-flow)"/>
+
+  <!-- Orchestration graph -->
+  <g stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2.5">
+    <line x1="210" y1="420" x2="490" y2="320"/>
+    <line x1="210" y1="420" x2="490" y2="540"/>
+    <line x1="490" y1="320" x2="790" y2="430"/>
+    <line x1="490" y1="540" x2="790" y2="430"/>
+    <line x1="490" y1="320" x2="490" y2="540" stroke-dasharray="6 8"/>
+  </g>
+  <rect x="135" y="370" width="150" height="100" rx="14" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+  <rect x="415" y="270" width="150" height="100" rx="14" fill="#1E293B" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="415" y="490" width="150" height="100" rx="14" fill="#1E293B" stroke="#93C5FD" stroke-width="2"/>
+  <rect x="715" y="380" width="150" height="100" rx="14" fill="#1D4ED8" fill-opacity="0.35" stroke="#BFDBFE" stroke-width="2"/>
+
+  <text x="210" y="426" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#E2E8F0">INGEST</text>
+  <text x="490" y="326" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#E2E8F0">PGVECTOR</text>
+  <text x="490" y="546" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#E2E8F0">BULLMQ</text>
+  <text x="790" y="436" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">AGENTS</text>
+
+  <text x="72" y="108" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#93C5FD">ENTERPRISE AI OPERATING SYSTEM</text>
+  <text x="72" y="895" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="700" fill="#FFFFFF">FLOW</text>
+</svg>

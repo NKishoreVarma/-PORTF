@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <linearGradient id="bg-asc" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06221B"/>
+      <stop offset="100%" stop-color="#0F3D32"/>
+    </linearGradient>
+    <radialGradient id="glow-asc" cx="72%" cy="26%" r="62%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg-asc)"/>
+  <rect width="1000" height="1000" fill="url(#glow-asc)"/>
+
+  <!-- Sparse activation tensor grid -->
+  <g transform="translate(170 250)">
+    <g stroke="#34D399" stroke-opacity="0.22" stroke-width="1.5">
+      <rect x="0" y="0" width="90" height="90" rx="8"/><rect x="114" y="0" width="90" height="90" rx="8"/>
+      <rect x="228" y="0" width="90" height="90" rx="8"/><rect x="342" y="0" width="90" height="90" rx="8"/>
+      <rect x="456" y="0" width="90" height="90" rx="8"/><rect x="570" y="0" width="90" height="90" rx="8"/>
+      <rect x="0" y="114" width="90" height="90" rx="8"/><rect x="114" y="114" width="90" height="90" rx="8"/>
+      <rect x="228" y="114" width="90" height="90" rx="8"/><rect x="342" y="114" width="90" height="90" rx="8"/>
+      <rect x="456" y="114" width="90" height="90" rx="8"/><rect x="570" y="114" width="90" height="90" rx="8"/>
+      <rect x="0" y="228" width="90" height="90" rx="8"/><rect x="114" y="228" width="90" height="90" rx="8"/>
+      <rect x="228" y="228" width="90" height="90" rx="8"/><rect x="342" y="228" width="90" height="90" rx="8"/>
+      <rect x="456" y="228" width="90" height="90" rx="8"/><rect x="570" y="228" width="90" height="90" rx="8"/>
+      <rect x="0" y="342" width="90" height="90" rx="8"/><rect x="114" y="342" width="90" height="90" rx="8"/>
+      <rect x="228" y="342" width="90" height="90" rx="8"/><rect x="342" y="342" width="90" height="90" rx="8"/>
+      <rect x="456" y="342" width="90" height="90" rx="8"/><rect x="570" y="342" width="90" height="90" rx="8"/>
+    </g>
+    <!-- Active sparse gates -->
+    <rect x="114" y="0" width="90" height="90" rx="8" fill="#10B981" fill-opacity="0.72"/>
+    <rect x="456" y="0" width="90" height="90" rx="8" fill="#34D399" fill-opacity="0.45"/>
+    <rect x="228" y="114" width="90" height="90" rx="8" fill="#34D399" fill-opacity="0.82"/>
+    <rect x="570" y="114" width="90" height="90" rx="8" fill="#10B981" fill-opacity="0.55"/>
+    <rect x="0" y="228" width="90" height="90" rx="8" fill="#34D399" fill-opacity="0.65"/>
+    <rect x="342" y="228" width="90" height="90" rx="8" fill="#6EE7B7" fill-opacity="0.88"/>
+    <rect x="114" y="342" width="90" height="90" rx="8" fill="#10B981" fill-opacity="0.45"/>
+    <rect x="456" y="342" width="90" height="90" rx="8" fill="#34D399" fill-opacity="0.78"/>
+  </g>
+
+  <text x="72" y="108" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#6EE7B7">SPARSE NEURAL INFERENCE RESEARCH</text>
+  <text x="72" y="895" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="700" fill="#FFFFFF">ASC-007</text>
+</svg>

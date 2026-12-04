@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <linearGradient id="bg-drop" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17102E"/>
+      <stop offset="100%" stop-color="#2E1065"/>
+    </linearGradient>
+    <radialGradient id="glow-drop" cx="72%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg-drop)"/>
+  <rect width="1000" height="1000" fill="url(#glow-drop)"/>
+
+  <!-- Smart account modular shield -->
+  <path d="M500 220L720 305V480C720 622 624 726 500 775C376 726 280 622 280 480V305L500 220Z" fill="#1E133D" stroke="#A78BFA" stroke-width="3"/>
+  <path d="M500 280L660 342V476C660 580 588 658 500 698C412 658 340 580 340 476V342L500 280Z" stroke="#DDD6FE" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <rect x="405" y="425" width="190" height="58" rx="29" fill="#4C1D95" stroke="#C4B5FD" stroke-width="2"/>
+  <text x="500" y="461" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#F5F3FF">ERC-4337 · 7579</text>
+
+  <text x="72" y="108" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#C4B5FD">WEB3 SMART ACCOUNT SECURITY</text>
+  <text x="72" y="895" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="700" fill="#FFFFFF">DROP CHAIN</text>
+</svg>

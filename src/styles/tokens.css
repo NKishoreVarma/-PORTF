@@ -1,0 +1,56 @@
+/* Design tokens inspired by minimalist editorial portfolios */
+
+:root {
+  --color-dark: #1C1D20;
+  --color-dark-deep: #141517;
+  --color-light: #FFFFFF;
+  --color-gray: #999D9E;
+  --color-lightgray: #E9EAEB;
+  --color-blue: #455CE9;
+  --color-blue-dark: #334BD3;
+
+  --color-text: #1C1D20;
+  --color-text-muted: rgba(28, 29, 32, 0.65);
+  --color-text-light: #FFFFFF;
+  --color-text-light-muted: rgba(255, 255, 255, 0.68);
+
+  --color-border: rgba(28, 29, 32, 0.175);
+  --color-border-light: rgba(255, 255, 255, 0.2);
+
+  --alert-error: #ef4444;
+  --alert-success: #22c55e;
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-primary: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --anim-fast: all 0.3s var(--ease-primary);
+  --anim-primary: all 0.5s var(--ease-primary);
+  --anim-smooth: all 0.7s var(--ease-primary);
+
+  --section-padding: clamp(4.5rem, 15vh, 10rem);
+  --container-padding: clamp(1.5rem, 7vw, 7.5rem);
+  --gap-padding: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
+@media screen and (max-width: 1200px) {
+  :root {
+    --container-padding: 6vw;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  :root {
+    --section-padding: clamp(3.5rem, 10vh, 6rem);
+  }
+}
+
+@media screen and (max-width: 540px) {
+  :root {
+    --color-border: rgba(28, 29, 32, 0.22);
+    --color-border-light: rgba(255, 255, 255, 0.22);
+    --container-padding: clamp(1.25rem, 5vw, 2rem);
+  }
+}

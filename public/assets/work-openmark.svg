@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <linearGradient id="bg-open" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#250D14"/>
+      <stop offset="100%" stop-color="#4C0519"/>
+    </linearGradient>
+    <radialGradient id="glow-open" cx="72%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg-open)"/>
+  <rect width="1000" height="1000" fill="url(#glow-open)"/>
+
+  <!-- Modular agent runtime blocks -->
+  <circle cx="500" cy="465" r="195" stroke="#FDA4AF" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="500" cy="465" r="110" fill="#3B0A18" stroke="#FB7185" stroke-width="2.5"/>
+  <rect x="200" y="300" width="170" height="72" rx="12" fill="#2B0913" stroke="#FDA4AF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="630" y="300" width="170" height="72" rx="12" fill="#2B0913" stroke="#FDA4AF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="200" y="560" width="170" height="72" rx="12" fill="#2B0913" stroke="#FDA4AF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="630" y="560" width="170" height="72" rx="12" fill="#2B0913" stroke="#FDA4AF" stroke-opacity="0.6" stroke-width="1.5"/>
+
+  <text x="500" y="473" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600" fill="#FFFFFF">RUNTIME</text>
+  <text x="285" y="343" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#FECDD3">TOOLS</text>
+  <text x="715" y="343" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#FECDD3">MODELS</text>
+  <text x="285" y="603" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#FECDD3">MEMORY</text>
+  <text x="715" y="603" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#FECDD3">PLUGINS</text>
+
+  <text x="72" y="108" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#FDA4AF">OPEN-SOURCE AGENT RUNTIME</text>
+  <text x="72" y="895" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="700" fill="#FFFFFF">OPENMARK</text>
+</svg>
