@@ -32,7 +32,7 @@ export default function Navbar({ isMenuOpen, onToggleMenu, hamburgerRef }) {
 
       <nav
         aria-label="Primary"
-        className={`nav-bar ${isDarkHeader ? 'theme-dark' : ''}`}
+        className="nav-bar theme-dark"
       >
         <div className="btn btn-link btn-left-top">
           <a

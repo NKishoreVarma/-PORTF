@@ -1,21 +1,30 @@
-/* Design tokens inspired by minimalist editorial portfolios */
+/* Deep Obsidian & Cosmic Spectral Design Tokens */
 
 :root {
-  --color-dark: #1C1D20;
-  --color-dark-deep: #141517;
+  --bg-void: #07080C;
+  --bg-surface: #0B0D14;
+  --bg-surface-alt: #10131F;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.055);
+
+  --color-dark: #07080C;
+  --color-dark-deep: #040508;
   --color-light: #FFFFFF;
-  --color-gray: #999D9E;
-  --color-lightgray: #E9EAEB;
+  --color-gray: #94A3B8;
+  --color-lightgray: #10131F;
   --color-blue: #455CE9;
   --color-blue-dark: #334BD3;
+  --color-cyan: #38BDF8;
+  --color-amber: #F59E0B;
+  --color-coral: #FB7185;
 
-  --color-text: #1C1D20;
-  --color-text-muted: rgba(28, 29, 32, 0.65);
-  --color-text-light: #FFFFFF;
-  --color-text-light-muted: rgba(255, 255, 255, 0.68);
+  --color-text: #F8FAFC;
+  --color-text-muted: rgba(226, 232, 240, 0.68);
+  --color-text-light: #F8FAFC;
+  --color-text-light-muted: rgba(226, 232, 240, 0.68);
 
-  --color-border: rgba(28, 29, 32, 0.175);
-  --color-border-light: rgba(255, 255, 255, 0.2);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-light: rgba(255, 255, 255, 0.16);
 
   --alert-error: #ef4444;
   --alert-success: #22c55e;
@@ -49,8 +58,8 @@
 
 @media screen and (max-width: 540px) {
   :root {
-    --color-border: rgba(28, 29, 32, 0.22);
-    --color-border-light: rgba(255, 255, 255, 0.22);
+    --color-border: rgba(255, 255, 255, 0.15);
+    --color-border-light: rgba(255, 255, 255, 0.18);
     --container-padding: clamp(1.25rem, 5vw, 2rem);
   }
 }

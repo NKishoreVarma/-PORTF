@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-dark);
+  background-color: var(--bg-void);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -25,7 +25,7 @@ body {
   font-weight: 450;
   line-height: 1.6;
   color: var(--color-text);
-  background-color: var(--color-dark);
+  background-color: var(--bg-void);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -33,6 +33,19 @@ body {
 
 body.is-loading {
   overflow: hidden;
+}
+
+body.has-cosmic-cursor,
+body.has-cosmic-cursor a,
+body.has-cosmic-cursor button,
+body.has-cosmic-cursor [role='button'],
+body.has-cosmic-cursor [role='tab'] {
+  cursor: none;
+}
+
+body.has-cosmic-cursor input,
+body.has-cosmic-cursor textarea {
+  cursor: text;
 }
 
 ::selection {
@@ -106,12 +119,8 @@ textarea {
 }
 
 :where(a, button, input, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-cyan);
   outline-offset: 3px;
-}
-
-.theme-dark :where(a, button, input, textarea, [tabindex]):focus-visible {
-  outline-color: var(--color-light);
 }
 
 /* Skip link for keyboard navigation */
@@ -122,7 +131,7 @@ textarea {
   z-index: 12000;
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
-  background: var(--color-dark);
+  background: var(--bg-surface-alt);
   color: var(--color-light);
   border: 1px solid var(--color-border-light);
   font-size: 0.9rem;
@@ -145,35 +154,100 @@ textarea {
   white-space: nowrap !important;
 }
 
-/* Layout containers & surfaces */
+/* Layout containers & cosmic textured surfaces */
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.space-void-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 55% at 85% 18%, rgba(56, 189, 248, 0.075), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 15% 78%, rgba(245, 158, 11, 0.055), transparent 58%);
+  mix-blend-mode: screen;
+}
+
+.space-nebula-veil {
+  position: absolute;
+  inset: -12% -8%;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  filter: saturate(1.2);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 20%, rgba(0, 0, 0, 0.4) 60%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 20%, rgba(0, 0, 0, 0.4) 60%, transparent 92%);
+  will-change: transform;
+}
+
+.space-nebula-veil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.space-stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.space-grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url('/assets/space-grain.png');
+  background-size: 256px 256px;
+}
+
 .main-shell {
   position: relative;
   min-height: 100vh;
+  background-color: var(--bg-void);
 }
 
 .main-wrap {
   position: relative;
   z-index: 2;
-  background-color: var(--color-light);
+  background-color: #06070b;
+  background-image:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(56, 189, 248, 0.05), transparent 70%),
+    radial-gradient(ellipse 70% 35% at 15% 45%, rgba(245, 158, 11, 0.035), transparent 65%),
+    radial-gradient(ellipse 70% 35% at 85% 72%, rgba(251, 113, 133, 0.03), transparent 65%);
 }
 
 .main-wrap.is-dark-route {
-  background-color: var(--color-dark);
+  background-color: #05060a;
 }
 
 .section {
   position: relative;
   padding-block: var(--section-padding);
-  background-color: var(--color-light);
+  background: transparent;
   color: var(--color-text);
 }
 
 .section.surface-lightgray {
-  background-color: var(--color-lightgray);
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 20, 34, 0.45) 0%,
+    rgba(13, 16, 28, 0.62) 50%,
+    rgba(16, 20, 34, 0.45) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .section.theme-dark {
-  background-color: var(--color-dark);
+  background: transparent;
   color: var(--color-text-light);
 }
 
@@ -199,23 +273,16 @@ textarea {
   font-size: 0.72em;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+  letter-spacing: 0.09em;
+  color: var(--color-cyan);
+  opacity: 0.85;
   margin-bottom: 1.25rem;
-}
-
-.theme-dark .eyebrow {
-  color: var(--color-text-light-muted);
 }
 
 .stripe {
   width: 100%;
   height: 1px;
-  background-color: var(--color-border);
-}
-
-.theme-dark .stripe {
-  background-color: var(--color-border-light);
+  background: linear-gradient(90deg, var(--color-border), rgba(56, 189, 248, 0.28), var(--color-border));
 }
 
 /* Scroll & line reveal animations */

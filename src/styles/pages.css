@@ -4,7 +4,7 @@
 .home-header {
   position: relative;
   min-height: 112vh;
-  background-color: var(--color-gray);
+  background-color: #05060b;
   color: var(--color-light);
   overflow: hidden;
   display: flex;
@@ -28,6 +28,74 @@ body:not(.hero-reveal) .hero-scale {
   transform: scale(0.93);
 }
 
+.hero-cosmic-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1200px;
+  z-index: 1;
+}
+
+.hero-cosmic-gargantua {
+  position: absolute;
+  inset: -6%;
+  opacity: 0.58;
+  filter: brightness(0.72) contrast(1.12) saturate(0.94);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 38%, #000 18%, rgba(0, 0, 0, 0.5) 54%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 38%, #000 18%, rgba(0, 0, 0, 0.5) 54%, transparent 88%);
+  will-change: transform;
+}
+
+.hero-cosmic-gargantua img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  display: block;
+}
+
+.hero-cosmic-plasma {
+  position: absolute;
+  inset: -6% -8%;
+  opacity: 0.44;
+  mix-blend-mode: screen;
+  filter: saturate(1.18) brightness(0.92);
+  mask-image: radial-gradient(ellipse 90% 68% at 50% 50%, #000 14%, rgba(0, 0, 0, 0.5) 52%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 68% at 50% 50%, #000 14%, rgba(0, 0, 0, 0.5) 52%, transparent 88%);
+  will-change: transform;
+}
+
+.hero-cosmic-plasma img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  display: block;
+}
+
+.hero-center-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 54% at 50% 66%,
+    rgba(5, 6, 11, 0.78) 0%,
+    rgba(5, 6, 11, 0.34) 55%,
+    transparent 88%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-cosmic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
 .hero-portrait-stage {
   position: absolute;
   inset: 0;
@@ -35,30 +103,80 @@ body:not(.hero-reveal) .hero-scale {
   align-items: flex-end;
   justify-content: center;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
+}
+
+.hero-portrait-halo {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  width: clamp(22rem, 40vw, 38rem);
+  height: clamp(22rem, 40vw, 38rem);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.16) 0%,
+    rgba(56, 189, 248, 0.12) 45%,
+    rgba(251, 113, 133, 0.05) 66%,
+    transparent 76%
+  );
+  filter: blur(42px);
+  opacity: 0.78;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.hero-cosmic-stage.is-hovered .hero-portrait-halo,
+.home-header:hover .hero-portrait-halo {
+  opacity: 0.95;
+  transform: translateX(-50%) scale(1.06);
+}
+
+.hero-portrait-rig {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .hero-portrait-img {
-  height: clamp(34rem, 92vh, 62rem);
+  height: clamp(32rem, 88vh, 58rem);
   width: auto;
   max-width: 92vw;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 28px 56px rgba(20, 21, 23, 0.16));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 98%);
+  filter:
+    drop-shadow(0 0 22px rgba(56, 189, 248, 0.14))
+    drop-shadow(0 28px 56px rgba(0, 0, 0, 0.85));
+  transition: filter 0.45s ease;
+}
+
+.hero-cosmic-stage.is-hovered .hero-portrait-img,
+.home-header:hover .hero-portrait-img {
+  filter:
+    drop-shadow(0 0 32px rgba(56, 189, 248, 0.24))
+    drop-shadow(0 0 16px rgba(245, 158, 11, 0.18))
+    drop-shadow(0 32px 64px rgba(0, 0, 0, 0.9));
 }
 
 .hero-bottom-scrim {
   position: absolute;
   inset: auto 0 0 0;
-  height: 28vh;
-  background: linear-gradient(to top, rgba(28, 29, 32, 0.28) 0%, rgba(28, 29, 32, 0.08) 55%, transparent 100%);
+  height: 34vh;
+  background: linear-gradient(to top, #06070b 0%, rgba(6, 7, 11, 0.78) 46%, transparent 100%);
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .hero-main-grid {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -73,11 +191,16 @@ body:not(.hero-reveal) .hero-scale {
   left: 0;
   top: 48%;
   transform: translateY(-50%);
-  z-index: 5;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 1.5rem;
-  background-color: var(--color-dark);
+  background: rgba(11, 13, 20, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: var(--color-light);
   padding: 0.72rem 0.78rem 0.72rem clamp(1.75rem, 3.2vw, 3rem);
   border-radius: 0 999px 999px 0;
@@ -125,7 +248,7 @@ body:not(.hero-reveal) .hero-scale {
   position: absolute;
   left: 0;
   bottom: 11vh;
-  z-index: 4;
+  z-index: 5;
   width: 100%;
   overflow: hidden;
   pointer-events: none;
@@ -149,6 +272,7 @@ body:not(.hero-reveal) .hero-scale {
   font-weight: 400;
   letter-spacing: -0.03em;
   color: var(--color-light);
+  text-shadow: 0 8px 36px rgba(7, 8, 12, 0.75);
   user-select: none;
 }
 
@@ -197,13 +321,19 @@ body:not(.hero-reveal) .hero-scale {
     padding: 0.55rem 0.65rem 0.55rem var(--container-padding);
   }
 
+  .hero-portrait-halo {
+    width: 18rem;
+    height: 18rem;
+    bottom: 6%;
+  }
+
   .hero-portrait-img {
     height: clamp(17.5rem, 42vh, 25rem);
-    opacity: 0.96;
+    opacity: 0.98;
   }
 
   .hero-bottom-scrim {
-    height: 24vh;
+    height: 26vh;
   }
 
   .big-name {
@@ -301,15 +431,17 @@ body:not(.hero-reveal) .hero-scale {
   border-radius: 999px;
   font-size: 0.88rem;
   line-height: 1.1;
-  color: var(--color-dark);
-  background-color: transparent;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .skill-tag:hover {
-  border-color: var(--color-dark);
-  background-color: var(--color-dark);
+  border-color: rgba(56, 189, 248, 0.55);
+  background-color: rgba(56, 189, 248, 0.14);
   color: var(--color-light);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+  transform: translateY(-2px);
 }
 
 @media screen and (max-width: 720px) {
@@ -1528,10 +1660,119 @@ body:not(.hero-reveal) .hero-scale {
   font-size: 0.86em;
   padding: 0.12em 0.42em;
   border-radius: 6px;
-  background-color: rgba(28, 29, 32, 0.08);
-  color: inherit;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
 }
 
 .case-visual-shell .inline-code {
   background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ------------------------- Deep Cosmic Surface & 3D Card Polish ------------------------- */
+.experience-highlights li::before {
+  background-color: var(--color-cyan);
+}
+
+.work-tile-card {
+  transition: transform 0.42s var(--ease-out), box-shadow 0.42s ease;
+}
+
+.work-tile-card:hover {
+  transform: translateY(-6px);
+}
+
+.work-tile-media {
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.work-tile-card:hover .work-tile-media {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(56, 189, 248, 0.14);
+}
+
+.service-card,
+.education-card {
+  background: rgba(12, 15, 26, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.service-card:hover,
+.education-card:hover {
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(18, 24, 42, 0.72);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.about-globe-divider {
+  background-color: transparent;
+}
+
+.about-portrait-frame {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.16), transparent 58%),
+    radial-gradient(circle at 50% 65%, rgba(56, 189, 248, 0.14), transparent 65%),
+    rgba(10, 13, 22, 0.72);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.timeline-company-card {
+  background: rgba(12, 15, 26, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.timeline-marker {
+  background-color: var(--bg-surface);
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.flagship-spotlight {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+    radial-gradient(90% 90% at 0% 100%, rgba(245, 158, 11, 0.09) 0%, transparent 55%),
+    var(--bg-surface-alt);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.case-back-row .flagship-badge {
+  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.case-visual-shell {
+  background-color: #05060a;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.case-inline-link {
+  color: #93c5fd;
+}
+
+.case-inline-link:hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-tile-card:hover,
+  .service-card:hover,
+  .education-card:hover,
+  .skill-tag:hover {
+    transform: none;
+  }
 }

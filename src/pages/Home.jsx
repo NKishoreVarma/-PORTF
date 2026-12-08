@@ -5,6 +5,7 @@ import MagneticButton from '../components/MagneticButton';
 import WireframeGlobe from '../components/WireframeGlobe';
 import FloatingProjectPreview from '../components/FloatingProjectPreview';
 import ExperienceTimeline from '../components/ExperienceTimeline';
+import HeroCosmicStage from '../components/HeroCosmicStage';
 
 export default function Home() {
   const { navigateTo } = useTransition();
@@ -25,15 +26,7 @@ export default function Home() {
       {/* 1. Hero Section */}
       <header className="home-header theme-dark">
         <div className="hero-scale">
-          <div className="hero-portrait-stage" aria-hidden="true">
-            <img
-              src={profile.heroImage}
-              alt=""
-              className="hero-portrait-img"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </div>
+          <HeroCosmicStage portraitSrc={profile.heroImage} />
           <div className="hero-bottom-scrim" aria-hidden="true" />
 
           <div className="hanger">

@@ -5,6 +5,8 @@ import { usePortfolioEffects } from './hooks/usePortfolioEffects';
 import Navbar from './components/Navbar';
 import DrawerMenu from './components/DrawerMenu';
 import PageLoader from './components/PageLoader';
+import CosmicCursor from './components/CosmicCursor';
+import SpaceBackdrop from './components/SpaceBackdrop';
 import Footer from './components/Footer';
 
 import Home from './pages/Home';
@@ -41,7 +43,9 @@ export default function App() {
         Skip to main content
       </a>
 
+      <CosmicCursor />
       <PageLoader />
+      <SpaceBackdrop />
 
       <div className="main-shell">
         <DrawerMenu
